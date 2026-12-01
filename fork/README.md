@@ -42,7 +42,7 @@ this repo's tests with "Cannot read properties of undefined (reading 'config')".
 ## The flavor
 
 `vp run dist:desktop:dmg --flavor rail` is what `install-mac.sh` runs. The flavor changes
-only packaging and the app's identity (see `docs/operations/development.md`, "Personal
+only packaging and the app's identity (see `docs/operations/00_development.md`, "Personal
 flavors"); the feature code is identical to a plain build. The `t3` command for this app is
 `~/.t3-rail/bin/t3`.
 

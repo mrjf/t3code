@@ -16,7 +16,7 @@ You are keeping the `project-rail` branch of this fork current with upstream
 - The desktop "flavor" build (`--flavor` in `scripts/build-desktop-artifact.ts`,
   `T3CODE_DESKTOP_FLAVOR` in `apps/desktop/src/app/`).
 - This `fork/` directory and the "Personal flavors" section of
-  `docs/operations/development.md`.
+  `docs/operations/00_development.md`.
 
 `git log --oneline origin/main..HEAD` lists the fork's commits with their intent.
 
