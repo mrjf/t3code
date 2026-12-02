@@ -450,7 +450,10 @@ describe("sidebar render isolation", () => {
       new Map([
         [
           activeProject.environmentId,
-          { environment: { capabilities: {} } } as unknown as EnvironmentServerConfig,
+          {
+            environment: { capabilities: {} },
+            settings: { workspaces: [] },
+          } as unknown as EnvironmentServerConfig,
         ],
       ]),
     );
