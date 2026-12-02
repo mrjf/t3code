@@ -148,7 +148,7 @@ function WorkspaceDialog({ workspace }: { workspace: Workspace | null }) {
       <div className="flex items-center gap-2">
         <input
           type="color"
-          aria-label={gt("{label} swatch", { label })}
+          aria-label={gt`${{ label }} swatch`}
           className="size-8 shrink-0 cursor-pointer rounded-md border border-input bg-transparent p-0.5"
           value={HEX_COLOR.test(draft[key] as string) ? (draft[key] as string) : "#808080"}
           onChange={(event) => patch({ [key]: event.target.value })}
@@ -181,7 +181,7 @@ function WorkspaceDialog({ workspace }: { workspace: Workspace | null }) {
           }}
         >
           <DialogHeader>
-            <DialogTitle>{workspace ? gt("Edit workspace") : gt("New workspace")}</DialogTitle>
+            <DialogTitle>{workspace ? gt`Edit workspace` : gt`New workspace`}</DialogTitle>
             <DialogDescription>
               <T>
                 A workspace groups projects across your machines and can bring its own look. It is
@@ -199,7 +199,7 @@ function WorkspaceDialog({ workspace }: { workspace: Workspace | null }) {
                   id={`${id}-name`}
                   value={draft.name}
                   maxLength={WORKSPACE_NAME_MAX_LENGTH}
-                  placeholder={gt("Work", { $context: "example workspace name" })}
+                  placeholder={gt({ context: "example workspace name" })`Work`}
                   autoFocus
                   autoComplete="off"
                   aria-invalid={nameTaken || undefined}
@@ -219,7 +219,7 @@ function WorkspaceDialog({ workspace }: { workspace: Workspace | null }) {
                   id={`${id}-icon`}
                   value={draft.icon}
                   maxLength={8}
-                  placeholder={gt("emoji", { $context: "workspace icon placeholder" })}
+                  placeholder={gt({ context: "workspace icon placeholder" })`emoji`}
                   autoComplete="off"
                   onChange={(event) => patch({ icon: event.target.value })}
                 />
@@ -278,15 +278,15 @@ function WorkspaceDialog({ workspace }: { workspace: Workspace | null }) {
                   if (value) patch({ theme: value });
                 }}
                 items={[
-                  { value: USER_THEME, label: gt("My theme") },
+                  { value: USER_THEME, label: gt`My theme` },
                   ...BUILT_IN_THEMES.map((theme) => ({ value: theme.id, label: theme.label })),
                 ]}
               >
-                <SelectTrigger size="sm" aria-label={gt("Workspace theme")}>
+                <SelectTrigger size="sm" aria-label={gt`Workspace theme`}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectPopup>
-                  <SelectItem value={USER_THEME}>{gt("My theme")}</SelectItem>
+                  <SelectItem value={USER_THEME}>{gt`My theme`}</SelectItem>
                   {BUILT_IN_THEMES.map((theme) => (
                     <SelectItem key={theme.id} value={theme.id}>
                       {theme.label}
@@ -302,10 +302,10 @@ function WorkspaceDialog({ workspace }: { workspace: Workspace | null }) {
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              {colorField(gt("Light background"), "lightBackground")}
-              {colorField(gt("Light accent"), "lightAccent")}
-              {colorField(gt("Dark background"), "darkBackground")}
-              {colorField(gt("Dark accent"), "darkAccent")}
+              {colorField(gt`Light background`, "lightBackground")}
+              {colorField(gt`Light accent`, "lightAccent")}
+              {colorField(gt`Dark background`, "darkBackground")}
+              {colorField(gt`Dark accent`, "darkAccent")}
             </div>
 
             <div className="grid grid-cols-2 gap-3">
@@ -316,7 +316,7 @@ function WorkspaceDialog({ workspace }: { workspace: Workspace | null }) {
                 <Input
                   id={`${id}-font`}
                   value={draft.interfaceFont}
-                  placeholder={gt("Inter, system-ui", { $context: "example font stack" })}
+                  placeholder={gt({ context: "example font stack" })`Inter, system-ui`}
                   autoComplete="off"
                   onChange={(event) => patch({ interfaceFont: event.target.value })}
                 />
@@ -328,7 +328,7 @@ function WorkspaceDialog({ workspace }: { workspace: Workspace | null }) {
                 <Input
                   id={`${id}-code-font`}
                   value={draft.codeFont}
-                  placeholder={gt("JetBrains Mono", { $context: "example font name" })}
+                  placeholder={gt({ context: "example font name" })`JetBrains Mono`}
                   autoComplete="off"
                   onChange={(event) => patch({ codeFont: event.target.value })}
                 />
@@ -353,7 +353,7 @@ function WorkspaceDialog({ workspace }: { workspace: Workspace | null }) {
               <T>Cancel</T>
             </Button>
             <Button type="submit" disabled={!canSubmit}>
-              {workspace ? gt("Save") : gt("Create")}
+              {workspace ? gt`Save` : gt`Create`}
             </Button>
           </DialogFooter>
         </form>

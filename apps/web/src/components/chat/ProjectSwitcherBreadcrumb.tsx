@@ -12,15 +12,15 @@ export function ProjectSwitcherBreadcrumb(props: {
   onNewThreadInProject: () => void;
 }) {
   const gt = useGT();
-  const name = props.activeProjectName ?? gt("Project");
+  const name = props.activeProjectName ?? gt`Project`;
   return (
     <ProjectSwitcherMenu
-      newThreadLabel={gt("New thread in {project}", { project: name })}
+      newThreadLabel={gt`New thread in ${{ project: name }}`}
       onNewThread={props.onNewThreadInProject}
       trigger={
         <button
           type="button"
-          aria-label={gt("{name}, switch project", { name })}
+          aria-label={gt`${{ name }}, switch project`}
           className="inline-flex min-w-0 max-w-full cursor-pointer items-center gap-1.5 rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         />
       }

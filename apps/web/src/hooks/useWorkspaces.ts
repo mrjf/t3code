@@ -47,7 +47,7 @@ export function useWorkspaceProjectGroups(): {
   return {
     workspace,
     projects: workspace ? workspaceProjectGroups(workspace, groups) : groups,
-    label: workspace ? gt("All in {workspace}", { workspace: workspace.name }) : gt("All projects"),
+    label: workspace ? gt`All in ${{ workspace: workspace.name }}` : gt`All projects`,
   };
 }
 

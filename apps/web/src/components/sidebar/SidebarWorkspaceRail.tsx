@@ -128,11 +128,11 @@ export function SidebarWorkspaceRail(props: {
   return (
     <div className="flex w-12 shrink-0 flex-col items-center border-r border-sidebar-border">
       <ul
-        aria-label={gt("Workspaces")}
+        aria-label={gt`Workspaces`}
         className="flex w-full min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto scrollbar-gutter-both py-2"
       >
         <RailButton
-          label={gt("All projects")}
+          label={gt`All projects`}
           selected={props.activeWorkspaceId === null}
           onClick={() => props.onSelect(null)}
         >
@@ -161,7 +161,7 @@ export function SidebarWorkspaceRail(props: {
             <WorkspaceGlyph workspace={workspace} />
           </RailButton>
         ))}
-        <RailButton label={gt("New workspace")} onClick={props.onAddWorkspace}>
+        <RailButton label={gt`New workspace`} onClick={props.onAddWorkspace}>
           <PlusIcon />
         </RailButton>
       </ul>
