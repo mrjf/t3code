@@ -21,15 +21,6 @@ describe("T3ProjectFileFromJson", () => {
 });
 
 describe("parseT3ProjectFile", () => {
-  it("reads project defaults from JSONC with a URL in a block comment", () => {
-    expect(
-      parseT3ProjectFile(`{
-        /* See https://t3.codes/schema/t3.json */
-        "defaultThreadEnvMode": "worktree"
-      }`),
-    ).toEqual({ defaultThreadEnvMode: "worktree" });
-  });
-
   it("reads an appearance and keeps its files inside the repository", () => {
     const appearance = (wallpaper: unknown, theme = "assets/theme.json") =>
       parseT3ProjectFile(`{

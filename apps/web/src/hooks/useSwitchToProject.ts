@@ -2,7 +2,7 @@ import { scopeProjectRef, scopeThreadRef } from "@t3tools/client-runtime/environ
 import type { ScopedProjectRef, Workspace } from "@t3tools/contracts";
 import { useRouter } from "@tanstack/react-router";
 
-import { filterSidebarV2VisibleThreads } from "~/components/Sidebar.logic";
+import { filterVisibleThreadListThreads } from "@t3tools/client-runtime/state/thread-list";
 import { useSidebar } from "~/components/ui/sidebar";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { environmentThreadShells } from "~/state/threads";
@@ -38,14 +38,16 @@ function useOpenLatestThread() {
     const first = projects[0];
     if (!first) return;
     // Read at click time so callers don't re-render on every thread change.
-    const visible = filterSidebarV2VisibleThreads(
+    const visible = filterVisibleThreadListThreads(
       appAtomRegistry.get(environmentThreadShells.quietThreadShellsAtom),
-      new Set(
-        projects.flatMap((project) =>
-          project.memberProjectRefs.map((ref) => `${ref.environmentId}:${ref.projectId}`),
+      {
+        scopedProjectKeys: new Set(
+          projects.flatMap((project) =>
+            project.memberProjectRefs.map((ref) => `${ref.environmentId}:${ref.projectId}`),
+          ),
         ),
-      ),
-      appAtomRegistry.get(environmentThreadShells.delegatedUnderParentAtom),
+        delegatedUnderParent: appAtomRegistry.get(environmentThreadShells.delegatedUnderParentAtom),
+      },
     );
     const latest = visible.reduce<(typeof visible)[number] | null>(
       (best, thread) => (best === null || thread.updatedAt > best.updatedAt ? thread : best),
