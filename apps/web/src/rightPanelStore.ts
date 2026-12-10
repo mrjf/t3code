@@ -976,12 +976,15 @@ function subagentsKeyIds(key: string | undefined): string[] {
 function subagentsKeyAlreadySeen(seenKey: string | undefined, nextKey: string): boolean {
   const nextIds = subagentsKeyIds(nextKey);
   if (nextIds.length === 0) return true;
-  const seenIds = new Set(subagentsKeyIds(seenKey));
-  return nextIds.every((id) => seenIds.has(id));
+  const seenIds = new Set(subagentsKeyIds(seenKey).flatMap((entry) => entry.split("|")));
+  // One child's records are `|`-joined; a follow-up adds a record to an entry already offered.
+  return nextIds.every((entry) => entry.split("|").some((id) => seenIds.has(id)));
 }
 
 function mergeSubagentsKeys(seenKey: string | undefined, nextKey: string): string {
-  const merged = new Set([...subagentsKeyIds(seenKey), ...subagentsKeyIds(nextKey)]);
+  const merged = new Set(
+    [...subagentsKeyIds(seenKey), ...subagentsKeyIds(nextKey)].flatMap((entry) => entry.split("|")),
+  );
   return [...merged].sort().join(",");
 }
 
@@ -1035,7 +1038,15 @@ export const useRightPanelStore = create<RightPanelStoreState>()(
           }
           if (request.kind === "subagents") {
             const current = selectThreadRightPanelState(state.byThreadKey, ref);
-            if (subagentsKeyAlreadySeen(current.proactiveSubagentsKey, request.key)) return state;
+            if (subagentsKeyAlreadySeen(current.proactiveSubagentsKey, request.key)) {
+              // Keep a seen child's new aliases, so it stays seen once its older records drop out.
+              const merged = mergeSubagentsKeys(current.proactiveSubagentsKey, request.key);
+              if (merged === current.proactiveSubagentsKey) return state;
+              return automaticUpdate(state, threadKey, (thread) => ({
+                ...thread,
+                proactiveSubagentsKey: merged,
+              }));
+            }
             const alreadyInSurfaces =
               !activateExisting &&
               current.isOpen &&
@@ -1556,29 +1567,30 @@ export const useRightPanelStore = create<RightPanelStoreState>()(
         });
         if (next.byThreadKey !== state.byThreadKey) set(next);
       },
-      reconcileFileSurfaces: (ref, workspaceAvailable) =>
-        set((state) =>
-          automaticUpdate(state, scopedThreadKey(ref), (current) => {
-            if (workspaceAvailable) return current;
-            const surfaces = current.surfaces.filter(
-              (surface) =>
-                surface.kind !== "files" &&
-                (surface.kind !== "file" || surface.attachment !== undefined),
-            );
-            if (surfaces.length === current.surfaces.length) return current;
-            const activeStillExists = surfaces.some(
-              (surface) => surface.id === current.activeSurfaceId,
-            );
-            return {
-              ...current,
-              isOpen: surfaces.length > 0 ? current.isOpen : false,
-              surfaces,
-              activeSurfaceId: activeStillExists
-                ? current.activeSurfaceId
-                : (surfaces.at(-1)?.id ?? null),
-            };
-          }),
-        ),
+      reconcileFileSurfaces: (ref, workspaceAvailable) => {
+        if (workspaceAvailable) return;
+        const state = get();
+        const next = automaticUpdate(state, scopedThreadKey(ref), (current) => {
+          const surfaces = current.surfaces.filter(
+            (surface) =>
+              surface.kind !== "files" &&
+              (surface.kind !== "file" || surface.attachment !== undefined),
+          );
+          if (surfaces.length === current.surfaces.length) return current;
+          const activeStillExists = surfaces.some(
+            (surface) => surface.id === current.activeSurfaceId,
+          );
+          return {
+            ...current,
+            isOpen: surfaces.length > 0 ? current.isOpen : false,
+            surfaces,
+            activeSurfaceId: activeStillExists
+              ? current.activeSurfaceId
+              : (surfaces.at(-1)?.id ?? null),
+          };
+        });
+        if (next.byThreadKey !== state.byThreadKey) set(next);
+      },
       reconcileTerminalSurfaces: (ref, serverIds, snapshotId) => {
         const state = get();
         const threadKey = scopedThreadKey(ref);

@@ -316,6 +316,15 @@ describe("rightPanelStore", () => {
     store.closeSurface(refA, "subagents");
     expect(store.openProactive(refA, { kind: "subagents", key: "c1,c2" }, rev())).toBe(false);
     expect(activePanel()).toBeNull();
+    // A follow-up joins its child's entry, which was offered under its spawn record id.
+    expect(
+      store.openProactive(refA, { kind: "subagents", key: "c1|c4|thread:k1,c2,c3" }, rev()),
+    ).toBe(false);
+    // Its child stays seen once the spawn record drops out of the loaded window.
+    expect(store.openProactive(refA, { kind: "subagents", key: "c4|thread:k1" }, rev())).toBe(
+      false,
+    );
+    expect(activePanel()).toBeNull();
   });
 
   it("closes an open thread details popover when opening a thread tab while the panel is open", () => {
@@ -825,6 +834,27 @@ describe("rightPanelStore", () => {
     store.reconcileBrowserSurfaces(refB, []);
     unsubscribe();
     expect(writes).toBe(0);
+  });
+
+  it("skips the store write when file reconciliation changes nothing", () => {
+    const store = useRightPanelStore.getState();
+    store.open(refA, "diff");
+    store.openFile(refA, "src/app.ts");
+    let writes = 0;
+    const unsubscribe = useRightPanelStore.subscribe(() => {
+      writes += 1;
+    });
+    store.reconcileFileSurfaces(refA, true);
+    store.reconcileFileSurfaces(refA, false);
+    store.reconcileFileSurfaces(refA, false);
+    store.reconcileFileSurfaces(refB, false);
+    unsubscribe();
+    expect(writes).toBe(1);
+    expect(selectThreadRightPanelState(useRightPanelStore.getState().byThreadKey, refA)).toEqual({
+      isOpen: true,
+      activeSurfaceId: "diff",
+      surfaces: [{ id: "diff", kind: "diff" }],
+    });
   });
 
   it("drops panel terminals the server stopped listing, even behind another tab", () => {
