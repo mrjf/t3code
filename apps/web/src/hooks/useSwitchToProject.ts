@@ -10,6 +10,7 @@ import { useThreadSelectionStore } from "~/threadSelectionStore";
 import { buildThreadRouteParams } from "~/threadRoutes";
 import { useUiStateStore } from "~/uiStateStore";
 import { workspaceProjectGroups } from "@t3tools/client-runtime/state/workspaces";
+import { useExcludedEnvironmentIds } from "./useEnvironmentFilter";
 import { useHandleNewThread } from "./useHandleNewThread";
 import { useSidebarProjectGroups } from "./useSidebarProjectGroups";
 import { useStableCallback } from "./useStableCallback";
@@ -76,7 +77,7 @@ export function useSwitchToProject() {
 /** Switches the app to a workspace and opens its latest thread. `null` shows every project. */
 export function useSwitchToWorkspace() {
   const openLatestThread = useOpenLatestThread();
-  const groups = pickableProjectGroups(useSidebarProjectGroups());
+  const groups = pickableProjectGroups(useSidebarProjectGroups(useExcludedEnvironmentIds()));
   return useStableCallback((workspace: Workspace | null) => {
     setProjectScope([]);
     useUiStateStore.getState().setActiveWorkspaceId(workspace?.id ?? null);

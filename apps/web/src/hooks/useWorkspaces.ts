@@ -12,6 +12,7 @@ import { useGT } from "gt-react";
 import type { SidebarProjectSnapshot } from "~/sidebarProjectGrouping";
 import { useServerConfigs } from "~/state/entities";
 import { useUiStateStore } from "~/uiStateStore";
+import { useExcludedEnvironmentIds } from "./useEnvironmentFilter";
 import { useUpdatePrimarySettings } from "./useSettings";
 import { useSidebarProjectGroups } from "./useSidebarProjectGroups";
 
@@ -43,7 +44,7 @@ export function useWorkspaceProjectGroups(): {
 } {
   const gt = useGT();
   const workspace = useActiveWorkspace();
-  const groups = pickableProjectGroups(useSidebarProjectGroups());
+  const groups = pickableProjectGroups(useSidebarProjectGroups(useExcludedEnvironmentIds()));
   return {
     workspace,
     projects: workspace ? workspaceProjectGroups(workspace, groups) : groups,

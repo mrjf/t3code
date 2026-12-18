@@ -28,6 +28,12 @@ A workspace's theme, colors and fonts apply while it is active. A project whose 
 declares an `appearance` paints over them while it is open; choose **My theme** for that
 project to keep yours. See [Project settings](./project-settings.md#project-appearance).
 
+## Filter the thread list
+
+On web and desktop, open the project switcher beside the T3 Code mark. If you have multiple environments, open its **All environments** submenu and uncheck the ones you want to hide. This also hides their drafts and search results. Check **All environments** to show everything again.
+
+The app remembers your choices on this device. New environments appear by default. If you hide the last environment that contains your selected project, the filter switches to **All projects**. If you uncheck every environment, the app remembers the project and restores it when you select an environment that contains it.
+
 ## Start a thread
 
 - **Web and desktop**: **New thread** starts in the project you switched to. Otherwise it opens the project picker when you have multiple open projects (unless the sidebar is filtered to one project). `Shift`-click to start in the current project. To reuse an existing worktree, choose **New thread in this worktree** from the branch toolbar.
