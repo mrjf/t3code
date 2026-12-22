@@ -63,7 +63,9 @@ export function ProjectSwitcherMenu(props: {
         {projects.map((group) => (
           <MenuItem key={group.projectKey} onClick={() => switchToProject(group)}>
             <ProjectFavicon project={group} className="size-4" />
-            <span className="min-w-0 flex-1 truncate">{group.displayName}</span>
+            <span dir="auto" className="min-w-0 flex-1 truncate">
+              {group.displayName}
+            </span>
             {scopeKeys.includes(group.projectKey) ? <CheckIcon className="size-3.5" /> : null}
           </MenuItem>
         ))}
@@ -114,7 +116,9 @@ function EnvironmentFilterSubmenu() {
       <MenuSub>
         <MenuSubTrigger aria-label={gt`Environments: ${{ environments: label }}`}>
           <ServerIcon className="size-4" />
-          <span className="min-w-0 flex-1 truncate">{label}</span>
+          <span dir="auto" className="min-w-0 flex-1 truncate">
+            {label}
+          </span>
         </MenuSubTrigger>
         <MenuSubPopup aria-label={gt`Filter environments`}>
           <MenuCheckboxItem
@@ -141,7 +145,9 @@ function EnvironmentFilterSubmenu() {
                 setExcludedEnvironmentIds(next);
               }}
             >
-              <span className="min-w-0 flex-1 truncate">{environment.label}</span>
+              <span dir="auto" className="min-w-0 flex-1 truncate">
+                {environment.label}
+              </span>
             </MenuCheckboxItem>
           ))}
         </MenuSubPopup>

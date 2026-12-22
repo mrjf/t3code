@@ -251,7 +251,9 @@ function HeaderProjectSwitcher({ onBackdrop }: { onBackdrop: boolean }) {
       ) : (
         <LayersIcon className="size-4 shrink-0 opacity-70" />
       )}
-      <span className="truncate">{name}</span>
+      <span dir="auto" className="truncate">
+        {name}
+      </span>
       <ChevronDownIcon className="size-3 shrink-0 opacity-70" />
     </ProjectSwitcherMenu>
   );
