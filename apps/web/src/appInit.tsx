@@ -22,6 +22,8 @@ import { startElectronBrowserHost } from "./browser/ElectronBrowserHost";
 import { startBrowserProfileReporting } from "./browser/BrowserProfileReporter";
 import { startPreviewTitleRecording } from "./browserHistoryStore";
 import { setServerRelayTelemetry } from "./cloud/publicConfig";
+import { startClientErrorReporting } from "./lib/clientErrorReporting";
+import { startTelemetry } from "./lib/telemetryFleet";
 import {
   dismissChatOverlays,
   retainThreadOverlaysForThread,
@@ -315,6 +317,8 @@ export function startAppServices(): AppRouter {
   appAtomRegistry.subscribe(primaryRelayTracingAllowedAtom, setServerRelayTelemetry, {
     immediate: true,
   });
+  startTelemetry();
+  startClientErrorReporting();
   startEnvironmentThemeRepaint();
   startThemeBackground();
   startBrowserChromeThemeSync(router);
