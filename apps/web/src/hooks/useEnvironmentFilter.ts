@@ -1,5 +1,5 @@
 import { selectProjectGroupingSettings } from "@t3tools/client-runtime/state/project-grouping";
-import type { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 
 import { filterSidebarProjectScopeKeysByEnvironment } from "~/sidebarProjectGrouping";
 import { useEnvironmentIdentities } from "~/state/environments";

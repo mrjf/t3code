@@ -11,12 +11,9 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import {
-  AuthSettingsWriteScope,
-  type Workspace,
-  type WorkspaceWriteInput,
-} from "@t3tools/contracts";
-import { AsyncResult } from "effect/reactivity";
+import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
+import type { Workspace, WorkspaceWriteInput } from "@t3tools/contracts/workspace";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import type { EnvironmentProject } from "@t3tools/client-runtime/state/models";
 import { useServerConfigs } from "../../state/entities";

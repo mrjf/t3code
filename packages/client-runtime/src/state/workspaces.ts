@@ -1,10 +1,6 @@
-import {
-  repositoryGroupingKeyOf,
-  type Workspace,
-  type WorkspaceId,
-  type WorkspaceMember,
-  type WorkspaceWriteInput,
-} from "@t3tools/contracts";
+import type { WorkspaceId } from "@t3tools/contracts/baseSchemas";
+import { repositoryGroupingKeyOf } from "@t3tools/contracts/environment";
+import type { Workspace, WorkspaceMember, WorkspaceWriteInput } from "@t3tools/contracts/workspace";
 
 import type { EnvironmentProject } from "./models.ts";
 

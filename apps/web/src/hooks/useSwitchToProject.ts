@@ -1,5 +1,6 @@
 import { scopeProjectRef, scopeThreadRef } from "@t3tools/client-runtime/environment";
-import type { ScopedProjectRef, Workspace } from "@t3tools/contracts";
+import type { ScopedProjectRef } from "@t3tools/contracts/environment";
+import type { Workspace } from "@t3tools/contracts/workspace";
 import { useRouter } from "@tanstack/react-router";
 
 import { filterVisibleThreadListThreads } from "@t3tools/client-runtime/state/thread-list";

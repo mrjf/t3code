@@ -1,5 +1,5 @@
 import { pickableProjectGroups } from "@t3tools/client-runtime/state/project-grouping";
-import type { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { useLocation } from "@tanstack/react-router";
 import { createContext, useContext, useEffect, type ReactNode } from "react";
 

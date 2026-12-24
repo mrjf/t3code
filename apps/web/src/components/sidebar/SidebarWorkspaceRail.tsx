@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { Workspace } from "@t3tools/contracts";
+import type { Workspace } from "@t3tools/contracts/workspace";
 import { useGT } from "gt-react";
 import { LayersIcon, PlusIcon } from "lucide-react";
 import { useEffect, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";

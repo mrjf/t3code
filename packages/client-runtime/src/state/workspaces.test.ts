@@ -1,4 +1,5 @@
-import { EnvironmentId, ProjectId, WorkspaceId, type Workspace } from "@t3tools/contracts";
+import { EnvironmentId, ProjectId, WorkspaceId } from "@t3tools/contracts/baseSchemas";
+import type { Workspace } from "@t3tools/contracts/workspace";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

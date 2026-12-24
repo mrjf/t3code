@@ -1,4 +1,5 @@
-import type { T3ProjectFileAppearance, WorkspaceAppearance } from "@t3tools/contracts";
+import type { T3ProjectFileAppearance } from "@t3tools/contracts/t3ProjectFile";
+import type { WorkspaceAppearance } from "@t3tools/contracts/workspace";
 import { BUILT_IN_THEMES } from "@t3tools/shared/themePalettes";
 import * as Schema from "effect/Schema";
 

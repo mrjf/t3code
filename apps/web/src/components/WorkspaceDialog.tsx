@@ -1,10 +1,10 @@
+import { WorkspaceId } from "@t3tools/contracts/baseSchemas";
 import {
   WORKSPACE_NAME_MAX_LENGTH,
-  WorkspaceId,
   type Workspace,
   type WorkspaceAppearance,
   type WorkspaceMember,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/workspace";
 import { BUILT_IN_THEMES } from "@t3tools/shared/themePalettes";
 import { T, useGT } from "gt-react";
 import { useId, useState } from "react";

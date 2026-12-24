@@ -6,7 +6,7 @@ import {
   upsertWorkspace,
   workspaceProjectGroups,
 } from "@t3tools/client-runtime/state/workspaces";
-import type { Workspace, WorkspaceWriteInput } from "@t3tools/contracts";
+import type { Workspace, WorkspaceWriteInput } from "@t3tools/contracts/workspace";
 import { useGT } from "gt-react";
 
 import type { SidebarProjectSnapshot } from "~/sidebarProjectGrouping";
