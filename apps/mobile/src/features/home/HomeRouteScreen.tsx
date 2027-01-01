@@ -314,6 +314,7 @@ export function HomeRouteScreen() {
         workspaces={workspaces}
         activeWorkspaceId={activeWorkspace?.id ?? null}
         onWorkspaceChange={changeWorkspace}
+        projectScopes={projectScopes}
         projectSortOrder={listOptions.projectSortOrder}
         searchActive={searchActive}
         searchQuery={searchQuery}
