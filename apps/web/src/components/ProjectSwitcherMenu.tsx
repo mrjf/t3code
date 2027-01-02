@@ -14,6 +14,7 @@ import { useSwitchToProject } from "~/hooks/useSwitchToProject";
 import { useWorkspaceProjectGroups } from "~/hooks/useWorkspaces";
 import { openWorkspaceDialog } from "./WorkspaceDialog";
 import { useUiStateStore } from "~/uiStateStore";
+import { ProjectOfflineLabel } from "./ProjectEnvironmentBadge";
 import { ProjectFavicon } from "./ProjectFavicon";
 import {
   Menu,
@@ -66,6 +67,7 @@ export function ProjectSwitcherMenu(props: {
             <span dir="auto" className="min-w-0 flex-1 truncate">
               {group.displayName}
             </span>
+            {group.offline ? <ProjectOfflineLabel /> : null}
             {scopeKeys.includes(group.projectKey) ? <CheckIcon className="size-3.5" /> : null}
           </MenuItem>
         ))}
