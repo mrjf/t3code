@@ -121,8 +121,9 @@ it("reopens and clears recent searches", async () => {
   await using _app = app;
   await expect.element(recent).not.toBeInTheDocument();
 
-  // Tabbing through the empty field leaves the threads in the Tab order.
-  page.getByRole("combobox", { name: "Projects" }).element().focus();
+  // Tabbing through the empty field leaves the threads in the Tab order. The rail replaces the
+  // header Projects menu here, so the control after the field is Add project.
+  page.getByRole("button", { name: "Add project" }).element().focus();
   await userEvent.tab({ shift: true });
   await expect.element(search).toHaveFocus();
   await expect.element(threads).toHaveLength(2);
